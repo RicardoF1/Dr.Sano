@@ -1,0 +1,105 @@
+<div class="container mt-5">
+  <div class="row mb-4">
+    <div class="col-12 text-center">
+      <h2 class="display-6 fw-bold text-primary">Hospital Dr. Sano</h2>
+      <div class="badge fs-6 mt-2" [ngClass]="service.totalPacientes() >= 10 ? 'bg-danger' : 'bg-success'">
+        Aforo: {{ service.totalPacientes() }} / 10 Pacientes
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-lg-4">
+      <div class="card shadow border-0">
+        <div class="card-body">
+          <h4 class="card-title mb-4">{{ isEditing() ? 'Editar Paciente' : 'Nuevo Registro' }}</h4>
+          
+          <form [formGroup]="pacienteForm" (ngSubmit)="onSubmit()">
+            <div class="mb-3">
+              <label class="form-label">Nombre</label>
+              <input type="text" formControlName="nombre" class="form-control" 
+                     [class.is-invalid]="pacienteForm.get('nombre')?.touched && pacienteForm.get('nombre')?.invalid">
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Apellido</label>
+              <input type="text" formControlName="apellido" class="form-control">
+            </div>
+
+            <div class="row">
+              <div class="col-md-7 mb-3">
+                <label class="form-label">DNI (8 dígitos)</label>
+                <input type="text" formControlName="dni" class="form-control">
+              </div>
+              <div class="col-md-5 mb-3">
+                <label class="form-label">Edad</label>
+                <input type="number" formControlName="edad" class="form-control">
+              </div>
+            </div>
+
+            <div class="mb-4">
+              <label class="form-label">Diagnóstico</label>
+              <textarea formControlName="diagnostico" class="form-control" rows="2"></textarea>
+            </div>
+
+            <div class="d-grid gap-2">
+              <button type="submit" class="btn py-2 fw-bold" 
+                      [ngClass]="isEditing() ? 'btn-warning' : 'btn-primary'"
+                      [disabled]="pacienteForm.invalid || (!isEditing() && service.totalPacientes() >= 10)">
+                {{ isEditing() ? 'Guardar Cambios' : 'Registrar Entrada' }}
+              </button>
+              
+              @if (isEditing()) {
+                <button type="button" class="btn btn-outline-secondary" (click)="cancelarEdicion()">
+                  Cancelar
+                </button>
+              }
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-8">
+      <div class="card shadow-sm border-0">
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+              <tr>
+                <th>Paciente</th>
+                <th>DNI</th>
+                <th>Edad</th>
+                <th class="text-center">Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (p of service.pacientes(); track p.id) {
+                <tr>
+                  <td>
+                    <div class="fw-bold">{{ p.nombre }} {{ p.apellido }}</div>
+                    <small class="text-muted">{{ p.diagnostico }}</small>
+                  </td>
+                  <td>{{ p.dni }}</td>
+                  <td>{{ p.edad }}</td>
+                  <td class="text-center">
+                    <button class="btn btn-sm btn-outline-warning me-2 border-0" (click)="cargarParaEditar(p)">
+                      <i class="bi bi-pencil-square"></i> Editar
+                    </button>
+        
+                    <button class="btn btn-sm btn-outline-danger border-0" (click)="service.eliminarPaciente(p.id!)" [disabled]="isEditing()">
+                      <i class="bi bi-trash"></i> Eliminar
+                    </button> </td> </tr>
+              } @empty {
+                <tr>
+                  <td colspan="4" class="text-center py-5 text-muted">
+                    No hay pacientes en el hospital actualmente.
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
