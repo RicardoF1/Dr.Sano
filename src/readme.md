@@ -42,7 +42,7 @@ src/app/
     ├── medico/                     # Agenda Médica, Gestión de Turnos y Registro de Diagnósticos
     └── admin/                      # Centro de Control, Gestión de Usuarios y Reportes
 
-
+---
 
 ## ⚙️ Requisitos del Sistema y Configuración
 
