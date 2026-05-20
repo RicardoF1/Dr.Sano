@@ -41,22 +41,10 @@ src/app/
     ├── paciente/                   # Dashboard del Paciente, Reserva de Citas e Historial
     ├── medico/                     # Agenda Médica, Gestión de Turnos y Registro de Diagnósticos
     └── admin/                      # Centro de Control, Gestión de Usuarios y Reportes
+```
 
 ---
 
-## ⚙️ Requisitos del Sistema y Configuración
-
-Siga los pasos a continuación para ejecutar el proyecto en entorno local.
-
-### 📌 Prerrequisitos
-
-- **Node.js**: versión LTS (`>= 18.x` o `>= 20.x`)
-- **npm**: incluido con Node.js
-- **Angular CLI**: instalado globalmente
-
-```bash
-npm install -g @angular/cli
----
 
 ## ⚙️ Requisitos del Sistema y Configuración
 
