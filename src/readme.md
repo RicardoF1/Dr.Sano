@@ -46,6 +46,20 @@ src/app/
 
 ## ⚙️ Requisitos del Sistema y Configuración
 
+Siga los pasos a continuación para ejecutar el proyecto en entorno local.
+
+### 📌 Prerrequisitos
+
+- **Node.js**: versión LTS (`>= 18.x` o `>= 20.x`)
+- **npm**: incluido con Node.js
+- **Angular CLI**: instalado globalmente
+
+```bash
+npm install -g @angular/cli
+---
+
+## ⚙️ Requisitos del Sistema y Configuración
+
 Siga los pasos a continuación para clonar, instalar y desplegar el entorno de desarrollo localmente.
 
 ### Prerrequisitos
